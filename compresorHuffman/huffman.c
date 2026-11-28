@@ -28,14 +28,44 @@ int main() {
     Frecuencias *tabla = malloc(256 * sizeof(Frecuencias)); // con esto inicializo el que sera mi arreglo 
 
     if (tabla == NULL) { // aqui compruebo que funcione o haya funcionado bien la reserva de memoria
-        printf("error en la reserva de memoria");
+        printf("error en la reserva de memori\n");
         return 1; // para cortar todo
     }
 
     for (int i = 0; i < 256; i++) { // aqui un for para ir recorriendo todo
         (tabla+i)->frec = 0; 
         (tabla+i)->let = i; // voy a ir asignando i para asi dar ya valor a el char en ceustion recorrido, por eso un monton de frecuencias
-    }
+
+        char * texto = malloc(4096 * sizeof(char)); // con esto abro el texto a checar o ingresar
+
+        if(texto == NULL) { // con esto manejo error por si es que no funciona la reserva
+            printf("la reserva falló\n"); 
+            free(tabla); // libero tabla porque si falla texto, de cualquier modo ya tenia tablas reservado y toca liberar
+            return 1; 
+        } // corto todo 
+
+        printf("Ingrese texto: \n");
+        if (fgets(texto, 4096, stdin) == NULL) { // aqui pongo la ingresada de texto + el manejo de error por si acaso
+            free(texto);
+            free(tabla);
+            return 1; // si no sirve, pues simplemente corto todo de raiz y libero ambas memorias que ya habia reservado
+        }
+
+        // size_t es un tipo de dato sin signo que representa tamaños y cantidades de elementos 
+        size_t longitud = strlen(texto); // en este caso me sirve para ver que tan largo es texto
+
+        // primero reviso que sea valida la cadena de texto o que pues tenga algo, se supone que al final siempre debe haber algo, aunque sea un salto de linea
+        if (*(texto + (longitud -1)) >= 0 && *(texto + (longitud -1)) == '\n') { 
+            *(texto + (longitud -1)) = '\0'; // tengo que cambiar el ultimo a '0' para tambien poder leerlo **creo
+            longitud--; // disminuyo la longitud en 1
+        }   
+
+        // ahora necesito hacer un recorrido o algo para ir checando y haciendo conteo
+
+
+        free(texto);
+            } // fin for
+
     free(tabla); // libero memoria 
 
     return 0;
