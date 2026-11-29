@@ -13,11 +13,18 @@ struct pq_str {
 // crea cola de prioridad esto de aca 
 pq * pq_create(int initialCapacity, CompareFunc compare) {
   pq * queue = (pq * ) malloc(sizeof(struct pq_str));
+  if (queue == NULL) {// comprobaciones rapidas de si funciono el malloc 1 
+    return NULL;
+  }
   if(initialCapacity < 1) initialCapacity = 1;
   queue->capacity     = initialCapacity;
   queue->size         = 0;
   queue->compare      = compare;
   queue->heap         = (void *) malloc(initialCapacity * sizeof(void *));
+  if (queue->heap == NULL) { // segunda comprobacion 
+    free(queue);
+    return NULL;
+  }
   return queue;
 }
 
@@ -78,11 +85,39 @@ void * pq_poll(pq * q)
  // disminuyo el tamaño 
  q->size--;
 
-int i = 0;
+int i = 0;  // lo usare para empezar desde la raiz
+while(i< q->size) {
 
-while(1) {
+  // saco las posiciones de los hijos con las funciones aue ya tenia 
+  int izq = left(i);
+  int der = right(i);
 
+  int menor = i; // hasta aqui dire/creo que el nodo actual tiene mayor prioridad
+
+  // primero checo que exista el hijo izquierdo para no salirme
+  // y de tener menor frecuencia, guardo su posicion en menor 
+  if (izq < q->size && q->compare(*(q->heap + izq), *(q->heap + menor)) < 0) {
+    menor = izq;
+  }
+
+  // hago lo mismo con el derecho pero pero ahora comparo contra el elemento de mayor prioridad que llevo hasta el momento
+  if (der < q->size && q->compare(*(q->heap + der), *(q->heap + menor)) < 0) {
+    menor = der;
+  }
+
+  // si menor sigue siendo i, significa que no necesito hacer cambios 
+  if(menor == i) {
+    break; // salgo del while si ya quedo todo acomodado 
+  }
+
+  // igual tengo que intercambiar posiciones aun asi usando swap
+  swap((q->heap + i), (q->heap + menor) ); 
+
+  i = menor; // tengo que actualizar i o su posicion para seguir bajando
 }
+// finalmente, regreso el elemento que guarde en un inicio 
+return extraido; 
+
 }
 
 void * pq_peek(pq * q)
