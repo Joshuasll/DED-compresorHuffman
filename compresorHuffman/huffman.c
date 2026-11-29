@@ -26,11 +26,38 @@ typedef struct Frecuencias {
     int frec; 
 } Frecuencias;
 
+// estructura que usare para arboles y todo ese pedo  (de huffman)
+typedef struct Nodo {
+    unsigned char let;
+    int frec;
+    struct Nodo * left;
+    struct Nodo * right; 
+} Nodo;
+
 // aqui utilize const para que no se pueda modificar el valor desde el apuntador y void como mas o menos los comodines de java (apuntador generico)
 int compararordennatural(const void *a, const void *b) {
     const Frecuencias *f1 = (const Frecuencias *) a; // aqui casteo para a y b para que sean compatibles, y que funcionen como estructura Frecuencias
     const Frecuencias *f2 = (const Frecuencias *) b;
     return ((f1->frec)-(f2->frec)); // como la funcion promete regresar un int simplemente dejo que regrese la diferencia de f1 y f2 
+}
+
+// funcion para crear nodos 
+Nodo * crearNodo(char let, int frec, Nodo * left, Nodo * right) { // con esta creare nodo y necesito que le lleguen todos los elementos de la estructura nodo
+    Nodo * nuevo = malloc(sizeof(Nodo)); // asigno/reservo memoria
+
+    if (nuevo == NULL) { // checo si fue exitosa la asignacion de memoria 
+        printf("No se creó el nodo\n");
+        return NULL; // corto si no funciono e informo
+    }
+
+    // asignacion de los valores/ datos recibidos
+    nuevo->let = let;
+    nuevo->frec = frec;
+    nuevo->left = &left;
+    nuevo->right = &right;
+
+    // al final solo regreso la direccion del nodo que acabo de crear 
+    return &nuevo;
 }
 
 int main() {
@@ -88,6 +115,9 @@ int main() {
                 printf("Letra: %c, frecuencia: %d\n", (tabla+k)->let, (tabla+k)->frec);  // y pues la impresion 
             }
         }
+
+        // construccion del arbolito de navida'
+
 
         
 
