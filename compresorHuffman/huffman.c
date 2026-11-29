@@ -79,6 +79,19 @@ int compararNodos(void *a, void *b) {
     return ((t1->frec)-(t2->frec)); // con el return ya solo regreso en un int la diferencia de frecuencias entre el 1 y 2 
 }
 
+// funcion que hara que el recorrido actue mas o menos como una fila para recorrer el arbold e manera horizontal 
+void imprimirNiveles(void * raiz) { // va a obtener la raiz y de ahi avanzar 
+    if(raiz == NULL) { // primero manejo a ver si si hay arbol en ceustion por si acaso
+        return; // corto si no hay
+    }
+
+    Nodo ** fila = malloc(511 * sizeof(Nodo *)); // aqui creo la disque fila por asi decir, tendre las direcciones de los nodos que me falten por visitar y raiz es el primero a checar
+
+    int inicio = 0; // me dice que nodo tomarae 
+    int fin = 0; // me dice donde meter el siguiente nodo 
+
+}
+
 int main() {
     Frecuencias *tabla = malloc(256 * sizeof(Frecuencias)); // con esto inicializo el que sera mi arreglo 
 
@@ -157,9 +170,15 @@ int main() {
         }
 
         while(pq_size(cola) > 1) { // aqui necesito que se queden al menos dos elementos,asi que pongo que sea mayor a 1 
-            
+            Nodo * nodo1 = pq_poll(cola); // con pq poll estoy extrayendo el nodo de menor frecuencia de la cola 
+            Nodo * nodo2 = pq_poll(cola);   // al llamarla de nuevo, tomo el siguiente 
+
+            Nodo *padre = crearNodo('0', (nodo1->frec) + (nodo2->frec), nodo1, nodo2); // con esto  y lo de abajo estoy reintegrando el padre 
+            // como como tal el padre no representa una letra use '0', luego sume las frecuencias pq el padre lleva la suma de dichas, y de ahi asigne los left y right 
+            pq_offer(cola, padre); // ya con esto lo reintegre como padre 
         }
 
+        Nodo * raiz = pq_poll(cola); // necesito la raiz 
 
 
         
