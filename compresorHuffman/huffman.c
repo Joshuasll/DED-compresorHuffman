@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h> // mallocs y asi
 #include <string.h> // strlen, strcopy, strcmp
+#include "pq.h" // para meter pq.c, que me lo piñé del canvas profe
 
 /*                          HUFFMAN?
 Huffman se aprovecha de que en las palabras o en general, hay letras que se repiten mas que otras  
@@ -18,6 +19,14 @@ de dichos caracteres
         - fgets SINTAXIS SIGNIFICADO -> fgets([donde guardare el texto], [capacidad], [entrada estandar]);
     + acabare usando qsort
         - qsort SINTAXIS -> qsort([apuntador al arreglo], [cantidad de elementos], [tamaño de cada elemento], [funcion que compara dos elementos])
+    
+    FUNCIONES PQ_ _ _ _ _ _
+    - pq_create(capacidad, comparador) -> regresa pq* y crea cola
+    - pq_offer(q, data) -> regresa void e inserta 
+    - pq_poll(q) -> regresa void* y extrae 
+    - pq_peek(q) -> regresa void* y consulta la raiz 
+    - pq_size(q) -> regresa int y consulta tamaño 
+    - pq_destroy(q) -> regresa void y libera cola 
 */
 
 // etsructura basica para las frecuencias - necesitaré varias
