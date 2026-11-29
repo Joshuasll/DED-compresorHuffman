@@ -85,11 +85,49 @@ void imprimirNiveles(void * raiz) { // va a obtener la raiz y de ahi avanzar
         return; // corto si no hay
     }
 
+    /* INICIO ME SIRVE PARA RECUPERAR ELEMENTOS, FIN PARA INSERTAR */
+
     Nodo ** fila = malloc(511 * sizeof(Nodo *)); // aqui creo la disque fila por asi decir, tendre las direcciones de los nodos que me falten por visitar y raiz es el primero a checar
 
     int inicio = 0; // me dice que nodo tomarae 
     int fin = 0; // me dice donde meter el siguiente nodo 
 
+    *(fila + fin) = raiz; // guardo raiz en la primera posicion de la fila FIFO
+    fin++; // avanzo el final
+
+    // aqui solo agrego esto para checar si ya pase de nivel/ escalon o algo, como el recorrido que ando haciendo es horizontal, pues eventualmente topare con fin
+    int limiteNivel = fin; // con esta variable voy checando cual es el inicio para reiniciar 
+
+    while(inicio < fin) { // mientras aun hayan nodos pendientes de checar 
+        Nodo * actual = *(fila + inicio); // como es un FIFO, agarro el primer nodo que procesare para guardarlo poquito
+        inicio++; // voy aumentando incio tmb para que avance el while 
+
+        if (((actual->left) == NULL) && ((actual->right) == NULL)) { // aqui checo si es hoja o no 
+            printf("Letra : %c, Frecuencia : %d\n", actual->let, actual->frec); // imprimo letra y frecuencia
+        } else {
+            printf("Frecuencia: %d \n", actual->frec); // aca es en el caso de que no sea hoja
+        }
+
+        if((actual->left) != NULL) { // si existe el izquierdo de dicho actual, lo agrego al final
+            *(fila + fin) = actual->left; // con fin lo inserto 
+            fin++; // avanzo en cierta manera 
+        }
+
+        if((actual->right) != NULL) {
+            *(fila + fin) = actual->right; // le hago lo mismo al derecho 
+            fin++;
+        }
+
+        if(inicio == limiteNivel) { // aqui ya finalmente checo si he llegado al inicio del nivel
+            printf("\n");
+            limiteNivel = fin;
+        }
+
+        /* primero checaba, y cada vez que encontrara hijos, los garegaba al final de la lista, porque esto es una FIFO
+           inicio indica el nodo a procesar, fin es a donde llega el nuevo hijo, y limitenivel indica hasta donde topa */
+
+    }
+    free(fila); // el respectivo free 
 }
 
 int main() {
