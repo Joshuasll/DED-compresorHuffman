@@ -55,13 +55,24 @@ int main() {
         size_t longitud = strlen(texto); // en este caso me sirve para ver que tan largo es texto
 
         // primero reviso que sea valida la cadena de texto o que pues tenga algo, se supone que al final siempre debe haber algo, aunque sea un salto de linea
-        if (*(texto + (longitud -1)) >= 0 && *(texto + (longitud -1)) == '\n') { 
-            *(texto + (longitud -1)) = '\0'; // tengo que cambiar el ultimo a '0' para tambien poder leerlo **creo
-            longitud--; // disminuyo la longitud en 1
+        if ((longitud) > 0 && *(texto + (longitud -1)) == '\n') {  // necesito checar que sea mas larga que 0 y que sea enter el ultimo 
+            *(texto + (longitud -1)) = '\0'; // tengo que cambiar el ultimo a '\0' que es terminador de cadena, si no seria salto de linea
+            longitud--; // disminuyo la longitud en 1 porque el valor como tal fue el que le asigne antes y quiero usar esta variable ams adelante, asi que la actualizo
         }   
 
         // ahora necesito hacer un recorrido o algo para ir checando y haciendo conteo
+        for (size_t j = 0; j < longitud; j++) {
+            unsigned char letra = *(texto + j); // asigno letra para usar en aritmetica de punteros 
+            // necesito inrementar la frecuencia    
+            (tabla+letra)->frec++; // con esto me adelanto a la posicion de la letra en cuestion y le aumento la frecuencia
+        }
 
+        // imprimo letra y frecuencia 
+        for (int k = 0; k < 256; k++) { // recorro las 256 tablas
+            if((tabla+k)->frec > 0) { // aqui declaro que solo se imprima si su frecuencia es mayor a 0 porque si no imprimira un chorizote incluyendp las letras que ni hay 
+                printf("Letra: %c, frecuencia: %d\n", (tabla+k)->let, (tabla+k)->frec);  // y pues la impresion 
+            }
+        }
 
         free(texto);
             } // fin for
