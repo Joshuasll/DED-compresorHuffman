@@ -19,7 +19,9 @@ de dichos caracteres
         - fgets SINTAXIS SIGNIFICADO -> fgets([donde guardare el texto], [capacidad], [entrada estandar]);
     + acabare usando qsort
         - qsort SINTAXIS -> qsort([apuntador al arreglo], [cantidad de elementos], [tamaño de cada elemento], [funcion que compara dos elementos])
-    
+    + en lso ARBOLES, la frecuencia del padre es la suma de las frecuencias de los hijos/ hojas 
+        - empiezo del de menor frecuencia, que es el que ira a la izquierda 
+
     FUNCIONES PQ_ _ _ _ _ _
     - pq_create(capacidad, comparador) -> regresa pq* y crea cola
     - pq_offer(q, data) -> regresa void e inserta 
@@ -139,14 +141,21 @@ int main() {
         // 256 es el tamaño y compararNodos es el comparador (funcion) y lo que hace es que determina la prioridad de los nodos 
         // IMPORTANTE -> al crear esta queue, no es que tenga 256 cosas, esta vacia, pero tiene capacidad para 256 cosas
 
+        if (cola == NULL) { // reviso si si funciono la reserva 
+            free(texto); // si no funcionó, simplemente libero todo y doy cran a todo con el return 
+            free(tabla);
+            return 1;
+        }
+        
+        // construccion del arbolito de navida'/Huffman
         for (int l = 0; l < 256; l++) { // con este for recorrere la tabla e ire viendo que letras si se presentan 
             if(((tabla + l)->frec) > 0) { // accedo a la frecuencia con la flechita y aritmetica de apuntadores 
                 Nodo * hoja = crearNodo((tabla + l)->let, (tabla+l)->frec, NULL, NULL); // con esta linea creo ya el nodo hoja
                 /*       cabe recordar, nodo HOJA es el que no tiene hijos, no es rama por asi decir          */
+                pq_offer(cola, hoja); // con esta funcion de pq.c, meto el nodo hoja al arbol
             }
         }
 
-        // construccion del arbolito de navida'
 
 
         
