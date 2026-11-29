@@ -69,6 +69,14 @@ Nodo * crearNodo(char let, int frec, Nodo * left, Nodo * right) { // con esta cr
     return nuevo;
 }
 
+// necesito otra funcion para comparar nodos 
+int compararNodos(void *a, void *b) {
+    Nodo * t1 = (Nodo *)a; // de nuevo casteo mis apuntadores genericos para que funcione bien la funcion, valga la redundancia 
+    Nodo * t2 = (Nodo *)b;
+
+    return ((t1->frec)-(t2->frec)); // con el return ya solo regreso en un int la diferencia de frecuencias entre el 1 y 2 
+}
+
 int main() {
     Frecuencias *tabla = malloc(256 * sizeof(Frecuencias)); // con esto inicializo el que sera mi arreglo 
 
