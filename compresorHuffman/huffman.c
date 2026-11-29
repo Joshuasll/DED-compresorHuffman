@@ -136,7 +136,15 @@ int main() {
         // al menos hasta aqui, solo he ordenado la tabla de frecuencias bien bien
         // still, falta una priority queue bien, creo
         pq * cola = pq_create(256, compararNodos); // con esta, creo la priority queue usando el pq.c si no me equivoco
-        // 256 es el tamaño y compararNodos es el comparador (funcion)
+        // 256 es el tamaño y compararNodos es el comparador (funcion) y lo que hace es que determina la prioridad de los nodos 
+        // IMPORTANTE -> al crear esta queue, no es que tenga 256 cosas, esta vacia, pero tiene capacidad para 256 cosas
+
+        for (int l = 0; l < 256; l++) { // con este for recorrere la tabla e ire viendo que letras si se presentan 
+            if(((tabla + l)->frec) > 0) { // accedo a la frecuencia con la flechita y aritmetica de apuntadores 
+                Nodo * hoja = crearNodo((tabla + l)->let, (tabla+l)->frec, NULL, NULL); // con esta linea creo ya el nodo hoja
+                /*       cabe recordar, nodo HOJA es el que no tiene hijos, no es rama por asi decir          */
+            }
+        }
 
         // construccion del arbolito de navida'
 
