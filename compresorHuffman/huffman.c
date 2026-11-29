@@ -157,7 +157,7 @@ int main() {
         }
 
         while(pq_size(cola) > 1) { // aqui necesito que se queden al menos dos elementos,asi que pongo que sea mayor a 1 
-
+            
         }
 
 
