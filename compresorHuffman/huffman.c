@@ -133,6 +133,11 @@ int main() {
             }
         }
 
+        // al menos hasta aqui, solo he ordenado la tabla de frecuencias bien bien
+        // still, falta una priority queue bien, creo
+        pq * cola = pq_create(256, compararNodos); // con esta, creo la priority queue usando el pq.c si no me equivoco
+        // 256 es el tamaño y compararNodos es el comparador (funcion)
+
         // construccion del arbolito de navida'
 
 
