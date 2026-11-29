@@ -16,6 +16,8 @@ de dichos caracteres
     + como quiero recorrer textos enteros, me conviene lejanamente mas fgets que scanf
         - fgets SINTAXIS -> fgets([apuntador], [capacidad], [stdin])
         - fgets SINTAXIS SIGNIFICADO -> fgets([donde guardare el texto], [capacidad], [entrada estandar]);
+    + acabare usando qsort
+        - qsort SINTAXIS -> qsort([apuntador al arreglo], [cantidad de elementos], [tamaño de cada elemento], [funcion que compara dos elementos])
 */
 
 // etsructura basica para las frecuencias - necesitaré varias
@@ -23,6 +25,13 @@ typedef struct Frecuencias {
     unsigned char let;
     int frec; 
 } Frecuencias;
+
+// aqui utilize const para que no se pueda modificar el valor desde el apuntador y void como mas o menos los comodines de java (apuntador generico)
+int compararordennatural(const void *a, const void *b) {
+    const Frecuencias *f1 = (const Frecuencias *) a; // aqui casteo para a y b para que sean compatibles, y que funcionen como estructura Frecuencias
+    const Frecuencias *f2 = (const Frecuencias *) b;
+    return ((f1->frec)-(f2->frec)); // como la funcion promete regresar un int simplemente dejo que regrese la diferencia de f1 y f2 
+}
 
 int main() {
     Frecuencias *tabla = malloc(256 * sizeof(Frecuencias)); // con esto inicializo el que sera mi arreglo 
@@ -35,6 +44,7 @@ int main() {
     for (int i = 0; i < 256; i++) { // aqui un for para ir recorriendo todo
         (tabla+i)->frec = 0; 
         (tabla+i)->let = i; // voy a ir asignando i para asi dar ya valor a el char en ceustion recorrido, por eso un monton de frecuencias
+        } // fin for 1
 
         char * texto = malloc(4096 * sizeof(char)); // con esto abro el texto a checar o ingresar
 
@@ -67,6 +77,11 @@ int main() {
             (tabla+letra)->frec++; // con esto me adelanto a la posicion de la letra en cuestion y le aumento la frecuencia
         }
 
+        // huffman necesita que el orden sea de menor a mayor, orden natural, pero mi algoritmo de arriba lo ordena solo de que en orden ascii
+        // QSORT
+        // necesito una funcion comparadora para qsort, esa esta alla arriba con la estructura
+        qsort(tabla, 256, sizeof(Frecuencias), compararordennatural); // con qsort ya arreglo todo ese business y sale en orden de frecuencias menor a mayor 
+
         // imprimo letra y frecuencia 
         for (int k = 0; k < 256; k++) { // recorro las 256 tablas
             if((tabla+k)->frec > 0) { // aqui declaro que solo se imprima si su frecuencia es mayor a 0 porque si no imprimira un chorizote incluyendp las letras que ni hay 
@@ -74,9 +89,9 @@ int main() {
             }
         }
 
-        free(texto);
-            } // fin for
+        
 
+    free(texto);
     free(tabla); // libero memoria 
 
     return 0;
