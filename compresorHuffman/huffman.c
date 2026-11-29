@@ -53,11 +53,11 @@ Nodo * crearNodo(char let, int frec, Nodo * left, Nodo * right) { // con esta cr
     // asignacion de los valores/ datos recibidos
     nuevo->let = let;
     nuevo->frec = frec;
-    nuevo->left = &left;
-    nuevo->right = &right;
+    nuevo->left = left;
+    nuevo->right = right; // de ponerles un amperson, queda mal e implicaria qeu es un apuntador doble o algo asi 
 
     // al final solo regreso la direccion del nodo que acabo de crear 
-    return &nuevo;
+    return nuevo;
 }
 
 int main() {

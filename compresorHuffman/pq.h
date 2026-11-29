@@ -28,4 +28,7 @@ void * pq_poll (pq *);
 TIP: Es el indice donde sigue insertar */ 
 int  pq_size (pq *); 
 
+// me daba error aqui y si use una ia para ver que onda, me dijo que pusiera esto
+void pq_destroy(pq *q);
+
 #endif /* PRIORITYQUEUE_H_ */
