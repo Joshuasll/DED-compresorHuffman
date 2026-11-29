@@ -203,9 +203,8 @@ int main(void) {
         printf("Caracter: '%c' | Codigo: %s\n", tabla[i].let, tabla[i].codigo);
     }
 
-    // Comprimir texto de prueba "aaabbc"
-    const char *textoOriginal = "aaabbc";
-    char *textoComprimido = comprimirTexto(textoOriginal, tabla, totalCodigos);
+    
+    char *textoComprimido = comprimirTexto(texto, tabla, totalCodigos);
 
     printf("\n~~~~~~~~~ C O M P R E S I O N ~~~~~~~~~\n");
     printf("Texto comprimido: %s\n", textoComprimido);
@@ -214,12 +213,12 @@ int main(void) {
     char *textoDescomprimido = descomprimirTexto(textoComprimido, raiz);
 
     printf("\n~~~~~~~~~ D E S C O M P R E S I O N ~~~~~~~~~\n");
-    printf("Texto descomprimido:   %s\n", textoDescomprimido);
+    printf("Texto descomprimido: %s\n", textoDescomprimido);
 
-    if (strcmp(textoOriginal, textoDescomprimido) == 0) {
-        printf("Resultado:          EXITOSO (Coincide con el texto original)\n");
+    if (strcmp(texto, textoDescomprimido) == 0) {
+        printf("Resultado: EXITOSO (Coincide con el texto original)\n");
     } else {
-        printf("Resultado:          FALLIDO (No coincide)\n");
+        printf("Resultado: FALLIDO (No coincide)\n");
     }
 
     // Liberación de memoria dinámica
